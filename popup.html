@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 340px;
+      background: #0f0f0f;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 16px;
+    }
+
+    h3 {
+      font-size: 15px;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+      margin-bottom: 8px;
+    }
+
+    #saveBtn {
+      width: 100%;
+      padding: 8px;
+      background: #fff;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 6px;
+    }
+
+    #status {
+      font-size: 11px;
+      color: #aaa;
+      margin-bottom: 14px;
+      min-height: 16px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 14px;
+    }
+
+    /* Drag & Drop зона */
+    #dropZone {
+      border: 2px dashed rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    #dropZone.dragover {
+      border-color: #a78bfa;
+      background: rgba(167,139,250,0.08);
+    }
+
+    #dropZone.has-image {
+      padding: 8px;
+      border-color: #a78bfa;
+    }
+
+    #dropZone p {
+      color: rgba(255,255,255,0.35);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    #dropZone img {
+      width: 100%;
+      border-radius: 8px;
+      display: none;
+    }
+
+    #dropZone.has-image img {
+      display: block;
+    }
+
+    #dropZone.has-image p {
+      display: none;
+    }
+
+    #fileInput { display: none; }
+
+    /* Поле вопроса + кнопка */
+    #inputRow {
+      display: flex;
+      gap: 8px;
+    }
+
+    #questionInput {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    #questionInput:focus {
+      border-color: rgba(167,139,250,0.5);
+    }
+
+    #questionInput::placeholder {
+      color: rgba(255,255,255,0.25);
+    }
+
+    #analyzeBtn {
+      padding: 8px 12px;
+      background: linear-gradient(135deg, #a78bfa, #60a5fa);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    #analyzeBtn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Результат */
+    #imageResult {
+      margin-top: 12px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.6;
+      max-height: 200px;
+      overflow-y: auto;
+      word-wrap: break-word;
+      display: none;
+    }
+
+    #imageResult.visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <h3>⚡ AI Помощник</h3>
+
+  <input type="password" id="apiKey" placeholder="AIzaSy..." />
+  <button id="saveBtn">Сохранить ключ</button>
+  <p id="status"></p>
+
+  <hr>
+
+  <!-- Drag & Drop зона -->
+  <div id="dropZone">
+    <p>📎 Перетащи фото сюда<br>или кликни чтобы выбрать</p>
+    <img id="preview" />
+  </div>
+  <input type="file" id="fileInput" accept="image/*" />
+
+  <!-- Вопрос + кнопка -->
+  <div id="inputRow">
+    <input type="text" id="questionInput" placeholder="Что сделать с этим фото?" />
+    <button id="analyzeBtn">🔍</button>
+  </div>
+
+  <!-- Результат -->
+  <div id="imageResult"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
